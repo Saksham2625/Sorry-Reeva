@@ -1,0 +1,93 @@
+/* Simple, aesthetic design — no external deps */
+:root{
+  --bg: #0b1220;
+  --bg2: #0f172a;
+  --text: #cbd5e1;
+  --muted: #94a3b8;
+  --card: #0f1724;
+  --ring: 255,255,255;
+  --accent: #ffd6e0;
+  --btn: #f1f5f9;
+  --btn-text: #0b1220;
+}
+:root[data-theme="light"]{
+  --bg: #f7fafc;
+  --bg2: #eef2f7;
+  --text: #0b1220;
+  --muted: #475569;
+  --card: #ffffff;
+  --ring: 2,6,23;
+  --accent: #ff6584;
+  --btn: #0b1220;
+  --btn-text: #ffffff;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  color:var(--text);
+  background: radial-gradient(1200px 600px at 50% -20%, rgba(255,255,255,0.06), transparent 60%), linear-gradient(180deg, var(--bg) 0%, var(--bg2) 100%);
+  display:grid;
+  place-items:center;
+  padding:24px;
+}
+
+.wrap{width:min(720px, 100%);}
+
+.card{
+  background: color-mix(in oklab, var(--card), black 5%);
+  border:1px solid rgba(var(--ring),0.06);
+  border-radius:16px;
+  padding:28px;
+  box-shadow: 0 10px 35px rgba(2,6,23,0.45);
+  text-align:center;
+}
+
+.sparkle{font-size:36px; margin-bottom:6px}
+h1{
+  margin:6px 0 4px;
+  font-size:clamp(28px, 6vw, 40px);
+  letter-spacing:0.3px;
+}
+.lede{color:var(--muted); margin:0 0 14px; font-size:clamp(16px, 2.8vw, 18px)}
+
+.note{
+  margin: 14px auto 18px;
+  background: rgba(255,255,255,0.03);
+  border:1px dashed rgba(var(--ring),0.12);
+  border-radius:12px;
+  padding:14px 16px;
+  min-height:84px;
+}
+.type{
+  font-size:18px;
+  line-height:1.6;
+  color:var(--text);
+  min-height:1.6em;
+  white-space:pre-wrap;
+}
+
+.btn{
+  display:inline-block;
+  border:0;
+  background: var(--btn);
+  color: var(--btn-text);
+  padding:12px 18px;
+  border-radius:999px;
+  font-weight:600;
+  cursor:pointer;
+  transition: transform .05s ease;
+  box-shadow: 0 6px 16px rgba(0,0,0,.25);
+}
+.btn:active{ transform: translateY(1px)}
+
+.foot{ margin: 16px 0 0; color:var(--muted); font-size:14px}
+.foot a{ color:inherit }
+
+.confetti{
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
